@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Προετοιμασία για την εξέταση στο μάθημα Τεχνητή Νοημοσύνη</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1f1f1f;--card:#2b2b2b;--card-bd:#3d3d3d;--dialog:#262626;--dialog-bd:#4a4a4a;
+  --text:#f3f2ee;--chip-tx:#e6e6e3;--chip-bd:#55565b;--muted:#9a9a96;--body:#c9c9c4;--soft:#b5b5b0;
+  --star-bg:#6b3a0c;--star-bd:#b86a1e;--star-tx:#fde7cc;--ring:#f0b27a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'JetBrains Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:none;box-shadow:0 0 0 4px var(--ring)}
+
+main{max-width:1440px;margin:0 auto;padding:80px;display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:44px;line-height:54px;font-weight:700;text-wrap:balance}
+.intro{margin:0;max-width:1203px;font-size:20px;line-height:28px;color:#a8a8a3;text-wrap:balance}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+.card{padding:28px;background:var(--card);border:1px solid var(--card-bd);border-radius:18px;display:flex;flex-direction:column;gap:22px}
+.hd{display:flex;align-items:flex-start;gap:14px}
+.hd h2{flex:1;margin:0}
+.sec{display:flex;align-items:center;gap:14px;font-size:26px;line-height:34px;font-weight:700;text-align:start;border-radius:8px}
+.sec:hover .sec-name{text-decoration:underline;text-underline-offset:6px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:8px;font-size:18px;font-weight:600}
+.n1{background:#e8e6ff;color:#3b2fa8}.n2{background:#ffe4dc;color:#a3361a}.n3{background:#d6f5ea;color:#0f6b4d}.n4{background:#ffe1ea;color:#a01d4a}.n5{background:#f0efe9;color:#3a3a36}
+.lec{font-size:18px;line-height:34px;color:var(--muted);white-space:nowrap}
+
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.group{display:flex;flex-direction:column;gap:14px}
+.group-label{font-size:18px;line-height:20px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;font-size:18px;line-height:24px;border:1px solid var(--chip-bd);color:var(--chip-tx);text-align:start}
+.chip:hover{border-color:var(--chip-tx)}
+.chip.star{background:var(--star-bg);border-color:var(--star-bd);color:var(--star-tx)}
+.chip.star:hover{border-color:var(--ring)}
+.chip.is-active,.sec.is-active{box-shadow:0 0 0 4px var(--ring)}
+
+dialog{width:min(900px,calc(100% - 32px));max-height:min(85vh,760px);padding:32px 36px 28px;background:var(--dialog);color:var(--text);border:1px solid var(--dialog-bd);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);font-family:inherit}
+dialog[open]{display:flex;flex-direction:column;gap:20px}
+dialog::backdrop{background:rgba(10,10,10,.68)}
+.dlg-hd{display:flex;align-items:flex-start;gap:16px}
+.dlg-titles{flex:1;display:flex;flex-direction:column;gap:6px}
+.crumb{font-size:14px;line-height:20px;color:var(--muted)}
+.dlg-hd h2{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:30px;line-height:38px;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--star-bg);border:1px solid var(--star-bd);color:var(--star-tx);font-size:14px;line-height:20px;font-weight:600}
+.close{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:#333;border:1px solid var(--dialog-bd);color:var(--chip-tx)}
+.close:hover{border-color:var(--chip-tx)}
+.dlg-body{overflow-y:auto;margin:0 -12px;padding:0 12px}
+.dlg-body h3{margin:20px 0 4px;font-size:18px;line-height:24px;font-weight:700;color:var(--soft)}
+.dlg-body h3:first-child{margin-top:0}
+.q{list-style:none;margin:0;padding:0}
+.q li{border-top:1px solid var(--card-bd)}
+.q-link{display:flex;gap:20px;align-items:flex-start;margin:0 -12px;padding:18px 12px;border-radius:12px;color:inherit;text-decoration:none}
+.q-link:hover{background:#2f2f2f}
+.q-link:hover .date{border-color:var(--ring)}
+.q-link:hover .q-title{text-decoration:underline;text-underline-offset:4px}
+.date{width:68px;flex:none;padding:8px 0;border-radius:12px;background:#333;border:1px solid #45464b;text-align:center}
+.date .m{font-size:13px;line-height:16px;color:var(--soft)}
+.date .y{font-size:18px;line-height:22px;font-weight:700}
+.q-text{flex:1;display:flex;flex-direction:column;gap:6px}
+.q-title{font-size:17px;line-height:22px;font-weight:700}
+.q-desc{font-size:15px;line-height:22px;color:var(--body)}
+.empty{margin:0;font-size:15px;line-height:22px;color:var(--body)}
+
+@media (max-width:960px){
+  main{padding:48px 24px}
+  .row,.groups{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  main{padding:32px 16px}
+  h1{font-size:30px;line-height:38px}
+  .intro{font-size:17px;line-height:25px}
+  .card{padding:20px}
+  .hd{flex-direction:column;gap:4px}
+  .lec{line-height:24px}
+  dialog{padding:24px 20px 20px}
+  .dlg-hd h2{font-size:24px;line-height:30px}
+  .q-link{gap:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Προετοιμασία για την εξέταση στο μάθημα Τεχνητή Νοημοσύνη</h1>
+<p class="intro">Το παρόν σχεδιάγραμμα δημιουργήθηκε με βάση το syllabus του μαθήματος.<br>Οι ενότητες που εμφανίζονται συχνά σε παλαιότερα θέματα, επισημαίνονται με αστεράκι.</p>
+<p>Πατήστε στην αντίστοιχη ενότητα για να δείτε τα παλιά θέματα επί της θεωρίας.</p>
+<div class="row">
+  <section class="card">
+    <div class="hd"><h2><button type="button" class="sec"><span class="num n1">1</span><span class="sec-name">Εισαγωγή</span></button></h2><span class="lec">Διάλεξη 1</span></div>
+    <div class="chips">
+      <button type="button" class="chip">Turing, ιστορία, κίνδυνοι</button>
+      <button type="button" class="chip">Ευφυείς πράκτορες</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="hd"><h2><button type="button" class="sec"><span class="num n2">2</span><span class="sec-name">Αναζήτηση</span></button></h2><span class="lec">Διαλέξεις 2–5</span></div>
+    <div class="groups">
+      <div class="group"><div class="group-label">Διατύπωση προβλήματος</div><div class="chips">
+        <button type="button" class="chip">Χώρος καταστάσεων</button>
+        <button type="button" class="chip">Δένδρο, σύνορο</button>
+        <button type="button" class="chip">8-puzzle</button>
+      </div></div>
+      <div class="group"><div class="group-label">Τυφλή αναζήτηση</div><div class="chips">
+        <button type="button" class="chip star">BFS, DFS<span aria-hidden="true">★</span></button>
+        <button type="button" class="chip">Επαναληπτική εκβάθυνση</button>
+        <button type="button" class="chip">Διπλής κατεύθυνσης</button>
+      </div></div>
+      <div class="group"><div class="group-label">Ευρετική αναζήτηση</div><div class="chips">
+        <button type="button" class="chip">Greedy best-first</button>
+        <button type="button" class="chip star">A*<span aria-hidden="true">★</span></button>
+        <button type="button" class="chip star">Ευρετικές, χαλαρά προβλήματα<span aria-hidden="true">★</span></button>
+      </div></div>
+      <div class="group"><div class="group-label">Τοπική αναζήτηση</div><div class="chips">
+        <button type="button" class="chip">Αναρρίχηση λόφων</button>
+        <button type="button" class="chip star">Προσομοιωμένη ανόπτηση<span aria-hidden="true">★</span></button>
+        <button type="button" class="chip">Ακτινική αναζήτηση</button>
+        <button type="button" class="chip star">Γενετικοί αλγόριθμοι<span aria-hidden="true">★</span></button>
+      </div></div>
+    </div>
+  </section>
+</div>
+
+<div class="row">
+  <section class="card">
+    <div class="hd"><h2><button type="button" class="sec"><span class="num n3">3</span><span class="sec-name">Ικανοποίηση περιορισμών</span></button></h2><span class="lec">Διαλέξεις 6–7</span></div>
+    <div class="chips">
+      <button type="button" class="chip star">Μοντελοποίηση<span aria-hidden="true">★</span></button>
+      <button type="button" class="chip star">Έλεγχος συνέπειας + DFS<span aria-hidden="true">★</span></button>
+      <button type="button" class="chip">Στοχαστική τοπική αναζήτηση</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="hd"><h2><button type="button" class="sec"><span class="num n4">4</span><span class="sec-name">Παιχνίδια με αντιπαλότητα</span></button></h2><span class="lec">Διαλέξεις 8–9</span></div>
+    <div class="chips">
+      <button type="button" class="chip star">Minimax<span aria-hidden="true">★</span></button>
+      <button type="button" class="chip star">Κλάδεμα α-β<span aria-hidden="true">★</span></button>
+      <button type="button" class="chip">Διάταξη κινήσεων, πίνακας αντιμεταθέσεων</button>
+      <button type="button" class="chip">Πολλοί παίκτες</button>
+      <button type="button" class="chip">Αξιολόγηση, αποκοπή, ορίζοντας</button>
+      <button type="button" class="chip">Πρώιμο κλάδεμα, φινάλε</button>
+      <button type="button" class="chip star">Expectiminimax<span aria-hidden="true">★</span></button>
+    </div>
+  </section>
+</div>
+
+<section class="card">
+  <div class="hd"><h2><button type="button" class="sec"><span class="num n5">5</span><span class="sec-name">Λογική</span></button></h2><span class="lec">Διαλέξεις 9–13</span></div>
+  <div class="groups">
+    <div class="group"><div class="group-label">Προτασιακή λογική</div><div class="chips">
+      <button type="button" class="chip">Wumpus, βάση γνώσης</button>
+      <button type="button" class="chip">Μοντέλα, κάλυψη ⊨</button>
+      <button type="button" class="chip">Εγκυρότητα, ικανοποιησιμότητα</button>
+      <button type="button" class="chip star">CNF, ανάλυση<span aria-hidden="true">★</span></button>
+      <button type="button" class="chip star">Horn, forward/backward<span aria-hidden="true">★</span></button>
+      <button type="button" class="chip">DPLL, WalkSAT</button>
+    </div></div>
+    <div class="group"><div class="group-label">Λογική πρώτης τάξης</div><div class="chips">
+      <button type="button" class="chip star">Σύνταξη, αναπαράσταση<span aria-hidden="true">★</span></button>
+      <button type="button" class="chip star">Ενοποίηση<span aria-hidden="true">★</span></button>
+      <button type="button" class="chip">Forward/backward chaining</button>
+      <button type="button" class="chip">Ανάλυση</button>
+      <button type="button" class="chip">Ηθική, ασφάλεια ΤΝ</button>
+    </div></div>
+  </div>
+</section>
+</main>
+
+<dialog id="topic-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-hd">
+    <div class="dlg-titles"><div class="crumb" id="dlg-crumb"></div><h2 id="dlg-title"></h2></div>
+    <form method="dialog"><button class="close" aria-label="Κλείσιμο"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4L14 14M14 4L4 14"/></svg></button></form>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>
