@@ -16,7 +16,7 @@ npm run preview  # serve dist/
 - `index.html`: the "theory map" page, with markup, inline CSS and the `<dialog>` popup.
 - `main.js`: clicking a topic chip, or a section title, opens the dialog listing that topic's (or section's) past questions. It does `import data from './exam-topics.json'`, so Vite bundles the data. The page needs Vite (`dev` or `build`); opening `index.html` directly from disk won't work.
 - `exam-topics.json`: past exam questions (2003–2026) grouped by syllabus chapter.
-- `docs/`: the exam PDFs, plus some extra `.docx`/`.pdf` files that the JSON doesn't use. `vite.config.js` sets `publicDir: 'docs'`, so each file is served at `/<name>` and copied into `dist/` on build. In the popup, each question's whole row (`a.q-link`) links to `/<αρχείο>` in a new tab. Every `αρχείο` value must match a file name in `docs/`. Avoid `#` in file names: Vite's static server doesn't serve `%23` URLs. Restart `npm run dev` after changing `vite.config.js`.
+- `docs/`: the exam PDFs, plus some extra `.docx`/`.pdf` files that the JSON doesn't use. `vite.config.js` sets `publicDir: 'docs'`, so each file is served at `<base><name>` and copied into `dist/` on build. In the popup, each question's whole row (`a.q-link`) links to `<base><αρχείο>` in a new tab. Every `αρχείο` value must match a file name in `docs/`. Avoid `#` in file names: Vite's static server doesn't serve `%23` URLs. Restart `npm run dev` after changing `vite.config.js`.
 
 All content (UI text, JSON keys, and values) is in **Greek**. Keep new content in Greek and preserve UTF-8.
 
