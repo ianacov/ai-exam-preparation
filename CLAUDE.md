@@ -4,14 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Study material for a university Artificial Intelligence exam (Greek-language course). It's a single static page built with Vite (vanilla JS, no framework). There are no tests, linter, or git repo.
+Study material for a university Artificial Intelligence exam (Greek-language course). It's a single static page built with Vite (vanilla JS, no framework). There are no tests or linter.
 
 ```bash
 npm install
-npm run dev      # dev server at http://localhost:5173
-npm run build    # static output in dist/
-npm run preview  # serve dist/
+npm run dev      # dev server at http://localhost:5173/
+npm run build    # static output in dist/, with base /ai-exam-preparation/
+npm run preview  # serve dist/ at http://localhost:4173/ai-exam-preparation/
 ```
+
+Deployment: the public repo is github.com/ianacov/ai-exam-preparation. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages at https://ianacov.github.io/ai-exam-preparation/. Because of that sub-path, `vite.config.js` sets `base: '/ai-exam-preparation/'` for builds only. Links in code must use `import.meta.env.BASE_URL`, never a hard-coded `/`.
 
 - `index.html`: the "theory map" page, with markup, inline CSS and the `<dialog>` popup.
 - `main.js`: clicking a topic chip, or a section title, opens the dialog listing that topic's (or section's) past questions. It does `import data from './exam-topics.json'`, so Vite bundles the data. The page needs Vite (`dev` or `build`); opening `index.html` directly from disk won't work.
