@@ -39,8 +39,59 @@ function dateBadge(q) {
 
 const sortKey = q => q.έτος == null ? -1 : q.έτος * 12 + MONTHS.indexOf(q.μήνας);
 
+// "Solved" marks are kept per browser in localStorage (there are no user accounts).
+// A question is identified by file + number + sub-question, so one that is listed
+// under several chapters shares a single mark. Renaming a PDF resets its marks.
+const SOLVED_KEY = 'ai-exam-solved';
+const questionKey = q => `${q.αρχείο}|${q.θέμα}|${q.ερώτημα}`;
+
+function loadSolved() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(SOLVED_KEY));
+    return new Set(Array.isArray(stored) ? stored : []);
+  } catch {
+    return new Set(); // storage blocked or corrupt: start empty
+  }
+}
+
+// Re-read before writing so marks made in another open tab are not overwritten.
+function setSolved(key, solved) {
+  const set = loadSolved();
+  if (solved) set.add(key); else set.delete(key);
+  try {
+    localStorage.setItem(SOLVED_KEY, JSON.stringify([...set]));
+  } catch {
+    // storage unavailable (e.g. blocked): the mark lasts only until the page is closed
+  }
+}
+
+function solvedToggle(q, checked) {
+  const box = el('label', null, 'solved');
+  const input = el('input');
+  input.type = 'checkbox';
+  input.checked = checked;
+  input.dataset.key = questionKey(q);
+  input.setAttribute('aria-label', `Λυμένο: ${questionTitle(q)}, ${q.έτος == null ? 'άσκηση εξάσκησης' : `${q.μήνας} ${q.έτος}`}`);
+  box.title = 'Σημείωσε ως λυμένο';
+  box.append(input);
+  return box;
+}
+
+// One handler for all checkboxes; also syncs copies of the same question in the open list.
+bodyEl.addEventListener('change', e => {
+  const input = e.target;
+  if (!input.matches('.solved input')) return;
+  setSolved(input.dataset.key, input.checked);
+  for (const other of bodyEl.querySelectorAll('.solved input')) {
+    if (other.dataset.key !== input.dataset.key) continue;
+    other.checked = input.checked;
+    other.closest('li').classList.toggle('is-solved', input.checked);
+  }
+});
+
 function questionList(questions) {
   if (!questions.length) return el('p', 'Δεν υπάρχουν παλιά θέματα για αυτό το κεφάλαιο.', 'empty');
+  const solved = loadSolved();
   const ul = el('ul', null, 'q');
   for (const q of [...questions].sort((a, b) => sortKey(b) - sortKey(a))) {
     const text = el('div', null, 'q-text');
@@ -52,8 +103,9 @@ function questionList(questions) {
     link.rel = 'noopener';
     link.title = `${q.αρχείο} (νέα καρτέλα)`;
     link.append(dateBadge(q), text);
-    const li = el('li');
-    li.append(link);
+    const isSolved = solved.has(questionKey(q));
+    const li = el('li', null, isSolved ? 'is-solved' : null);
+    li.append(link, solvedToggle(q, isSolved));
     ul.append(li);
   }
   return ul;

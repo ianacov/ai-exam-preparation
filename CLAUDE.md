@@ -29,6 +29,7 @@ Both follow the same syllabus structure: 5 numbered sections (1 Εισαγωγή
 - A ★ chip (`class="chip star"`) means "often on exams". It's chosen by hand, roughly where the JSON has many questions (`πλήθος`). The popup shows a "Συχνά σε εξετάσεις" badge for these chips.
 - The design comes from the "Web Design" page of the user's Design canvas (artboards «Σχεδιάγραμμα θεωρίας: desktop» and «Αναδυόμενο παράθυρο»). It's dark-only, uses JetBrains Mono from Google Fonts, and has rows of cards in a `1fr 2fr` grid: 1|2, 3|4, then 5 full width. Below 960px everything goes to one column.
 - Colors are CSS custom properties in `:root`. Section badge colors are `.n1`–`.n5`.
+- Each popup row has a "solved" checkbox. Marks are stored per browser in `localStorage["ai-exam-solved"]` as a JSON array of `"<αρχείο>|<θέμα>|<ερώτημα>"` keys. A question listed under several chapters shares one mark. Changing any of those three fields (or renaming a PDF) silently drops that question's saved marks for every user.
 - Popup questions are sorted newest first, by year and then month. `questionTitle()` turns `ερώτημα` into labels like "Θέμα 1γ" or "Θέμα 1, α και β".
 
 ## exam-topics.json schema
