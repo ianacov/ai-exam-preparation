@@ -171,8 +171,51 @@ dialog.addEventListener('close', () => {
 });
 // Close when clicking the backdrop. Backdrop clicks target the dialog itself,
 // as do clicks on its padding, so compare against the dialog's box.
-dialog.addEventListener('click', e => {
-  if (e.target !== dialog) return;
-  const r = dialog.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+for (const d of document.querySelectorAll('dialog')) {
+  d.addEventListener('click', e => {
+    if (e.target !== d) return;
+    const r = d.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+  });
+}
+
+// Report popup. The message goes to the Cloudflare Worker in report-worker/, which
+// holds the Telegram bot token (it must never ship in this static page) and forwards it.
+const REPORT_URL = 'https://ai-exam-report.ai-exam-report-bot.workers.dev';
+const reportDialog = document.getElementById('report-dialog');
+const reportForm = document.getElementById('report-form');
+const reportText = document.getElementById('report-text');
+const reportStatus = document.getElementById('report-status');
+const sendBtn = reportForm.querySelector('.send');
+
+function setReportStatus(text, isError = false) {
+  reportStatus.textContent = text;
+  reportStatus.classList.toggle('err', isError);
+}
+
+document.getElementById('report-open').addEventListener('click', () => {
+  setReportStatus('');
+  reportDialog.showModal();
+});
+
+reportForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = reportText.value.trim();
+  if (!text) return setReportStatus('Γράψτε πρώτα ένα μήνυμα.', true);
+  sendBtn.disabled = true;
+  setReportStatus('Αποστολή…');
+  try {
+    const res = await fetch(REPORT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, page: location.href }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    reportText.value = '';
+    setReportStatus('Ευχαριστούμε! Το μήνυμα στάλθηκε.');
+  } catch {
+    setReportStatus('Η αποστολή απέτυχε. Δοκιμάστε ξανά αργότερα.', true);
+  } finally {
+    sendBtn.disabled = false;
+  }
 });

@@ -20,6 +20,8 @@ Deployment: the public repo is github.com/ianacov/ai-exam-preparation. Every pus
 - `exam-topics.json`: past exam questions (2003–2026) grouped by syllabus chapter.
 - `docs/`: the exam PDFs, plus some extra `.docx`/`.pdf` files that the JSON doesn't use. `vite.config.js` sets `publicDir: 'docs'`, so each file is served at `<base><name>` and copied into `dist/` on build. In the popup, each question's whole row (`a.q-link`) links to `<base><αρχείο>` in a new tab. Every `αρχείο` value must match a file name in `docs/`. Avoid `#` in file names: Vite's static server doesn't serve `%23` URLs. Restart `npm run dev` after changing `vite.config.js`.
 
+- `report-worker/worker.js`: Cloudflare Worker behind the "Αναφορά" button (top right). `main.js` POSTs `{text, page}` to `REPORT_URL`; the Worker checks the Origin against its allow-list and forwards the text to Telegram using the `BOT_TOKEN` and `CHAT_ID` secrets. It is deployed separately (not by the Pages workflow). Never put the bot token in the page.
+
 All content (UI text, JSON keys, and values) is in **Greek**. Keep new content in Greek and preserve UTF-8.
 
 ## How the HTML and the JSON relate
